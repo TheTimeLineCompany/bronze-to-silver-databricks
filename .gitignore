@@ -6,3 +6,6 @@ spark-warehouse/
 # Owner screenshots and review inputs stay local (never committed)
 docs/V1_3_review_inputs/
 *.png
+
+# Local PDF exports (never committed)
+exports/

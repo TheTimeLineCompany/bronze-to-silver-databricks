@@ -1,0 +1,18 @@
+# Add-on manifest. Not a framework plug-in (no plugin.yaml, no slot): it reads the framework's files and writes
+# review pages only. Bring it in by copying this folder next to the framework and adding it to PYTHONPATH.
+name: review_pages
+version: 0.1.0
+description: Review pages drawn like a data-modelling tool (ontology, profiling, dependencies, process, conceptual, logical, mapping).
+requires:
+  framework: ">=1.4.0"
+  python: ">=3.10"
+  packages: [pyyaml]          # already a framework dependency; no other libraries, no CDN
+entry: python -m b2s_review
+skill: skills/x-review-pages
+writes:
+  - apps/<app>/review/pages/*.html
+reads:
+  - _project/*.yaml
+  - apps/<app>/work/P1/baseline/**
+  - apps/<app>/work/P2/columns/columns.vNNN.yaml
+  - apps/<app>/work/*/models/<model>.vNNN.yaml
