@@ -1,0 +1,47 @@
+# Profile "gpsc_edgo": the modelling rules used in the ALPS / CPMS / CSP / CLIPS / DailyOps reviews.
+#
+# Every rule below comes from those reviews. Where a list is only partly known (class words, audit columns),
+# the entries are the ones the reviews name. Complete them from the client's GPSC/EDGO naming guideline;
+# do not add words that are not in it.
+name: gpsc_edgo
+description: GPSC/EDGO naming and the keying rules from the ALPS, CPMS, CSP, CLIPS and DailyOps reviews.
+framework_naming: false
+
+naming:
+  table_pattern: '^[a-z][a-z0-9]*(_[a-z0-9]+)*$'      # lowercase, words spelled out, singular
+  column_pattern: '^[a-z][a-z0-9]*(_[a-z0-9]+)*$'
+  entity_regex: '^(?:slv_(?:mst_|ref_|evt_|agr_)?)?(?P<entity>[a-z0-9_]+?)(?:_{system})?$'
+  max_length: 30                                      # aim; longer names are a Medium finding
+  singular: true
+  class_words: [_id, _cd, _dt, _ts, _qty, _nbr]       # named in the reviews; complete from the guideline
+  system_suffix: true                                 # system-specific entities end in _<system> (_cpms, _csp)
+
+keys:
+  surrogate_suffix: _id                               # not _sk
+  pk_name: '{entity}_id'
+  alternate_key: '{entity}_source_id'                 # the source key, kept as AK1
+  strategy:                                           # how the surrogate key is generated
+    referenced: hash                                  # composite grain that others point to
+    unreferenced: auto_increment                      # link or fact tables nothing points to
+  new_key_per_history_version: true
+  history_columns: [effective_from, valid_from, effective_from_ts, valid_from_dt]
+
+reference:
+  single_table_per_system: true
+  table_name: 'reference_code_{system}'               # one reference code table per system
+
+audit:
+  keep: [source_update_ts]                            # ALPS: only the source update timestamp was kept
+  drop: [create_gmin, update_gmin, tcn]               # CSP review
+  drop_patterns: ['^(created?|updated?|modified|changed|inserted)_?(by|at|on|ts|dt|date|time|user|gmin)$']
+
+modelling:
+  reuse_conformed: true        # do not recreate supplier, plant, currency, country; filter in Gold
+  like_with_like: true         # main entities with main entities, reference with reference
+  history_separate: true       # never union current and history because the columns look alike
+  silver_to_silver: justify    # allowed with a recorded reason (subset, derived role, pre-joined package)
+  history_markers: [_hist, _history, _arch, _archive]
+
+severity:
+  N3: Medium
+  N4: Medium

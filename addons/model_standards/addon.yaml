@@ -1,0 +1,28 @@
+# Add-on manifest. Not a framework plug-in (no plugin.yaml, no slot): it reads the framework's files and writes
+# its own files only. Bring it in by copying this folder next to the framework and adding it to PYTHONPATH.
+name: model_standards
+version: 0.1.0
+description: Modelling-standard checks, SME review playbook, stable relationship numbers, 3NF entity cards and mapping coverage.
+requires:
+  framework: ">=1.4.0"
+  python: ">=3.10"
+  packages: [pyyaml]          # already a framework dependency; no other libraries, no CDN
+entry: python -m b2s_standards
+skill: skills/x-model-standards
+profiles: [b2s, gpsc_edgo]
+writes:
+  - apps/<app>/review/standards/*.html
+  - apps/<app>/review/standards/*.json
+  - apps/<app>/review/standards/relationship_ids.yaml
+  - apps/<app>/review/standards/review.yaml
+  - _project/model_standards/config.yaml
+  - _project/model_standards/cross_ids.yaml
+reads:
+  - _project/entities.yaml
+  - _project/information.yaml
+  - apps/<app>/work/P1/baseline/**
+  - apps/<app>/work/P2/columns/columns.vNNN.yaml
+  - apps/<app>/work/P2/scope/scope.vNNN.yaml
+  - apps/<app>/work/P3/models/logical.vNNN.yaml
+  - apps/<app>/work/P4/sttm/sttm.vNNN.json
+  - standards/naming.yaml     # profile b2s

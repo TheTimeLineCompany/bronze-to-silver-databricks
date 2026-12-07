@@ -1,0 +1,64 @@
+# SME review playbook: IT data model review.
+#
+# DRAFT. These 12 steps were built from the modelling rules in the other team's reviews; they are not that team's
+# playbook text. Replace the titles and questions with the agreed playbook, keep the ids stable, and point each
+# step at the rules that check it (rules: [...]). A step with no rules is checked by a person
+# (python -m b2s_standards mark ...).
+#
+# Status per step:  Pass | Action | N/A | Not evidenced
+#   Pass           every rule of the step ran and found nothing above Low
+#   Action         at least one High or Medium finding
+#   N/A            the step's rules had nothing to check (for example no Silver-to-Silver sources)
+#   Not evidenced  an input the step needs does not exist yet, or a manual step has no recorded result
+name: it_data_model_review
+title: IT data model review
+draft: true
+steps:
+  - id: 1
+    title: Scope and coverage
+    question: Is every bronze table either mapped or out of scope with a reason?
+    rules: [M1, M2, M3]
+  - id: 2
+    title: Reuse of shared entities
+    question: Does the model reuse the conformed silver entities instead of recreating them?
+    rules: [R1]
+  - id: 3
+    title: Silver-to-Silver
+    question: Is every silver source justified (derived role, useful subset, pre-joined package)?
+    rules: [R4]
+  - id: 4
+    title: Grain of current and history
+    question: Are current and history kept apart where the grain differs?
+    rules: [R3]
+  - id: 5
+    title: Like with like
+    question: Are main entities merged only with main entities, and reference only with reference?
+    rules: [R2]
+  - id: 6
+    title: Reference codes
+    question: Are code lists held in one reference code table per system?
+    rules: [R5]
+  - id: 7
+    title: Surrogate keys
+    question: Do the keys follow the key strategy, with a new key for each history version?
+    rules: [K1, K4, K5]
+  - id: 8
+    title: Foreign keys and roles
+    question: Are foreign keys named after their parent, with role prefixes where a parent is used twice?
+    rules: [K2]
+  - id: 9
+    title: Alternate (source) keys
+    question: Is the source key kept as an alternate key?
+    rules: [K3]
+  - id: 10
+    title: Naming standard
+    question: Do table and column names follow the naming standard?
+    rules: [N1, N2, N3, N4, N5]
+  - id: 11
+    title: Audit columns
+    question: Are only the agreed audit columns kept?
+    rules: [A1]
+  - id: 12
+    title: Evidence against live bronze
+    question: Is every table and mapped column backed by the profiled bronze?
+    rules: [E1]

@@ -1,0 +1,42 @@
+# Profile "b2s": the framework's own conventions.
+# Table pattern, column pattern, surrogate-key suffix and audit columns come from standards/naming.yaml
+# (framework_naming: true), so this profile follows that file when the client replaces it.
+name: b2s
+description: Framework conventions from standards/naming.yaml (slv_ tables, _sk surrogate keys).
+framework_naming: true
+
+naming:
+  table_pattern: null            # from standards/naming.yaml
+  column_pattern: null           # from standards/naming.yaml
+  entity_regex: '^slv_(?:mst_|ref_|evt_|agr_)?(?P<entity>[a-z0-9_]+)$'
+  max_length: null
+  singular: true
+  class_words: []                # no class-word rule in the framework standard
+  system_suffix: false
+
+keys:
+  surrogate_suffix: null         # from standards/naming.yaml (surrogate_key_suffix)
+  pk_name: '{entity}{suffix}'
+  alternate_key: null            # the business key keeps its source-derived name
+  strategy: null                 # the framework derives every surrogate key as a hash of the business key
+  new_key_per_history_version: false
+  history_columns: [effective_from, valid_from]
+
+reference:
+  single_table_per_system: false
+  table_name: null
+
+audit:
+  keep: []
+  drop: []
+  drop_patterns: []
+
+modelling:
+  reuse_conformed: true
+  like_with_like: true
+  history_separate: true
+  silver_to_silver: justify
+  history_markers: [_hist, _history, _arch, _archive]
+
+severity:                        # High | Medium | Low per rule; rules not listed use their default
+  N3: Low
